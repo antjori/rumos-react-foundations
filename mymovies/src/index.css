@@ -92,3 +92,94 @@ body {
   font-size: 0.85rem;
   color: var(--text-muted);
 }
+
+/* Sessão 3: listas e o botão de favorito */
+
+.section-title {
+  margin: 2rem 0 0;
+  font-size: 1.25rem;
+}
+
+.section-title small {
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.empty {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.favorite {
+  margin-top: 0.75rem;
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+/* Exercício 3.2: a minha nota */
+
+.stars {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.5rem;
+}
+
+.star {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.2rem;
+  line-height: 1;
+  color: #d4a017;
+  cursor: pointer;
+}
+
+.score {
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.clear {
+  margin-left: auto;
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* Exercício 3.2, EXTRA: o filtro por década */
+
+.decades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 2rem;
+}
+
+.decades button {
+  padding: 0.25rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.decades button.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+}
