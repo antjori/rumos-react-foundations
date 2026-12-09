@@ -1,9 +1,16 @@
 import MovieCard from "./MovieCard";
 
-export default function MovieList({ title, movies }) {
+export default function MovieList({ title, movies, favoriteIds, onToggleFavorite }) {
     
   function renderMovies(movies) {
-    return movies.map((m) => <MovieCard key={m.id} movie={m} />);
+    return movies.map((m) => (
+      <MovieCard 
+        key={m.id} 
+        movie={m} 
+        isFavorite={favoriteIds.includes(m.id)}
+        onToggleFavorite={onToggleFavorite}
+      />
+    ));
   }
 
   return (

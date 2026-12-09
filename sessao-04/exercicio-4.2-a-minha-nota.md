@@ -1,8 +1,8 @@
 # Exercício 4.2 · A minha nota (para casa)
 
-React Foundations · Sessão 4 · no vosso projeto `mymovies`, tal como ficou no fim da sessão (os favoritos guardados no `localStorage`). Um ficheiro por componente, em `src/components`. **Entrega até domingo, 13 de dezembro, à noite.**
+React Foundations · Sessão 4 · no vosso projeto `mymovies`, tal como ficou no fim da sessão (os favoritos partilhados no `App`). Um ficheiro por componente, em `src/components`. **Entrega até domingo, 13 de dezembro, à noite.**
 
-Cada filme já mostra o rating do IMDb. Agora cada um de vocês dá a **sua** nota, de 1 a 5 estrelas. Usa só o que vimos até hoje: props, listas com `map` e `key`, `useState`, `onClick`, lifting state up e `useEffect`.
+Cada filme já mostra o rating do IMDb. Agora cada um de vocês dá a **sua** nota, de 1 a 5 estrelas. Usa só o que vimos até hoje: props, listas com `map` e `key`, `useState`, `onClick` e lifting state up.
 
 Os estilos (`.stars`, `.star`, `.score`, `.clear` e `.decades`) já estão no vosso `index.css` desde a sessão 3. Se não estiverem, copiem o `index.css` novo da sessão 4 (`sessao-04/ficheiros-mymovies/index.css`).
 
@@ -40,15 +40,6 @@ Os estilos (`.stars`, `.star`, `.score`, `.clear` e `.decades`) já estão no vo
 
 **Dica:** nem as décadas nem a lista filtrada precisam de um state próprio. Calculem-nas no `App`, em cada render, a partir de `movies` e de `decade`: `const decadeMovies = decade === null ? visibleMovies : visibleMovies.filter(...)`.
 
-## EXTRA 2 · A década não se perde no F5
-
-Como os favoritos na aula: a década escolhida fica guardada no browser.
-
-1. Um `useEffect` que grava `decade` no `localStorage` sempre que ela muda (dependências: `[decade]`).
-2. O `useState` da década começa com o que estiver guardado, através de uma função (lazy initial state), para só ler o `localStorage` no 1.º render.
-
-**Dica:** o `localStorage` só guarda texto. `JSON.stringify(decade)` para gravar e `JSON.parse(...)` para ler; quando não há nada guardado, o `getItem` devolve `null`, que é precisamente o "todas".
-
 ## Antes de entregar
 
 - [ ] Um componente por ficheiro, em `src/components`.
@@ -57,7 +48,6 @@ Como os favoritos na aula: a década escolhida fica guardada no browser.
 - [ ] O state só muda com o `set`, nunca com `myRating = 3`; arrays novos, nunca `push`.
 - [ ] O `onClick` recebe uma função.
 - [ ] Hooks só no topo dos componentes (Rules of Hooks).
-- [ ] Effects com as dependências certas (o `npm run lint` avisa quando falta uma).
 - [ ] A consola do browser sem avisos, e `npm run lint` sem erros.
 
 ## Entregar

@@ -1,13 +1,7 @@
-import { useState } from "react";
 
-export default function MovieCard({ movie }) {
-  const { title, director, rating, year } = movie;
 
-  const [isFavorite, setIsFavorite] = useState(false);
-
-  function toggleFavorite(){
-    setIsFavorite(!isFavorite);
-  }
+export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
+  const {id, title, director, rating, year } = movie;
 
   return (
     <article className="card">
@@ -17,7 +11,7 @@ export default function MovieCard({ movie }) {
       <span className={`badge ${rating >= 8 ? "high" : "normal"}`}>
         ⭐️ {rating?.toFixed(1) ?? "Sem Rating"}
       </span>
-      <button className="favorite" onClick={toggleFavorite}>
+      <button className="favorite" onClick={()=>onToggleFavorite(id)}>
         {isFavorite ? "❤️" : "🤍"}
       </button>
     </article>
