@@ -1,4 +1,4 @@
-import { useState } from "react";
+import StarRating from "./StarRating";
 
 export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
   /*const [isFavorite, setIsFavorite] = useState(false);
@@ -14,12 +14,21 @@ export default function MovieCard({ movie, isFavorite, onToggleFavorite }) {
       <h2>{title}</h2>
       <p className="subtitle">{director}</p>
       <p className="details">{year}</p>
-      <span className={`badge ${rating >= 8 ? "high" : "normal"}`}>
-        ⭐️ {rating?.toFixed(1) ?? "Sem Rating"}
-      </span>
-      <button className="favorite" onClick={onToggleFavorite}>
-        {isFavorite ? "❤️" : "🤍"}
-      </button>
+      <div className="card-footer">
+        <span className={`badge ${rating >= 8 ? "high" : "normal"}`}>
+          ⭐️ {rating?.toFixed(1) ?? "Sem Rating"}
+        </span>
+        <button
+          className="favorite"
+          onClick={onToggleFavorite}
+          aria-label={
+            isFavorite ? "Tirar dos favoritos" : "Marcar como favorito"
+          }
+        >
+          {isFavorite ? "❤️" : "🤍"}
+        </button>
+      </div>
+      <StarRating />
     </article>
   );
 }
