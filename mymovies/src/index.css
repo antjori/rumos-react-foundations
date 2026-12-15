@@ -244,3 +244,9 @@ body {
   color: #a40e26;
   background: #ffebe9;
 }
+
+.clock {
+  margin: 0;
+  font-family: ui-monospace, Consolas, monospace;
+  color: var(--text-muted);
+}
