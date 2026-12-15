@@ -48,7 +48,10 @@ function App() {
 
   useEffect(() => {
     document.title = `My Movies (${favoriteIds.length} ❤️)`;
-  }, [favoriteIds]);
+    if (query.length !== 0) {
+      document.title += ` · "${query}"`;
+    }
+  }, [favoriteIds, query]);
 
   useEffect(() => {
     localStorage.setItem("favoriteIds", JSON.stringify(favoriteIds));
