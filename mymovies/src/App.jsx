@@ -4,18 +4,19 @@ import Header from "./components/Header";
 import { useState } from "react";
 import MovieList from "./components/MovieList";
 import SearchBar from "./components/SearchBar";
+import { useFavorites } from "./contexts/favorites-context";
 import useDocumentTitle from "./hooks/useDocumentTitle";
-import useLocalStorage from "./hooks/useLocalStorage";
 import useMovies from "./hooks/useMovies";
 
 function App() {
   const { movies, isLoading, error } = useMovies();
-  const [favoriteIds, setFavoriteIds] = useLocalStorage('favoriteIds', []);
+  const { favoriteIds } = useFavorites();
+  const favoriteCount = favoriteIds.length;
   const [query, setQuery] = useState("");
   const [decade, setDecade] = useState(null);
 
   useDocumentTitle(
-    `My Movies (${favoriteIds.length} ❤️)${query ? ` · "${query}"` : ""}`,
+    `My Movies (${favoriteCount} ❤️)${query ? ` · "${query}"` : ""}`,
   );
 
   // derived state
@@ -39,13 +40,6 @@ function App() {
       ? visibleMovies
       : visibleMovies.filter((m) => m.year >= decade && m.year < decade + 10);
 
-  function toggleFavorite(id) {
-    const updatedFavorites = favoriteIds.includes(id)
-      ? favoriteIds.filter((favId) => favId != id) // se existir, remove
-      : [...favoriteIds, id]; // se não existir, adiciona
-    setFavoriteIds(updatedFavorites);
-  }
-
   function renderContent() {
     if (isLoading) {
       return <p className="status">A carregar os filmes…</p>;
@@ -59,30 +53,10 @@ function App() {
     }
     return (
       <>
-        <MovieList
-          title="Os Melhores"
-          movies={bestMovies}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Deste Século"
-          movies={thisCentury}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Do Futuro"
-          movies={fromTheFuture}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
-        <MovieList
-          title="Todos Os Filmes"
-          movies={visibleMovies}
-          favoriteIds={favoriteIds}
-          onToggleFavorite={toggleFavorite}
-        />
+        <MovieList title="Os Melhores" movies={bestMovies} />
+        <MovieList title="Deste Século" movies={thisCentury} />
+        <MovieList title="Do Futuro" movies={fromTheFuture} />
+        <MovieList title="Todos Os Filmes" movies={visibleMovies} />
       </>
     );
   }
@@ -90,7 +64,7 @@ function App() {
   return (
     <>
       <main className="app">
-        <Header favoriteCount={favoriteIds.length} />
+        <Header />
         <SearchBar query={query} onQueryChange={setQuery} />
         <nav className="decades">
           {decades.map((d) => (
