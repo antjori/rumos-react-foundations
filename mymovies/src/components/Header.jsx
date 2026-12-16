@@ -1,8 +1,5 @@
 import WindowSize from "./WindowSize";
 
-
-
-
 export default function Header({favoriteCount}){
 
     return (
