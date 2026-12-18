@@ -233,7 +233,6 @@ body {
   font-family: ui-monospace, Consolas, monospace;
 }
 
-
 .status {
   margin-top: 2rem;
   color: var(--text-muted);
@@ -244,4 +243,57 @@ body {
   border-radius: 12px;
   color: #a40e26;
   background: #ffebe9;
+}
+
+:root[data-theme='dark'] {
+  --text: #e6edf3;
+  --text-muted: #9198a1;
+  --background: #0d1117;
+  --card-bg: #161b22;
+  --border: #30363d;
+  --accent: #6f7cff;
+  --high: #3fb950;
+  --normal: #9198a1;
+}
+
+:root[data-theme='dark'] .badge.high {
+  background: #12261e;
+}
+
+:root[data-theme='dark'] .badge.normal {
+  background: #21262d;
+}
+
+:root[data-theme='dark'] .search input {
+  color: var(--text);
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+  width: fit-content;
+  margin: 0.75rem 0 1.5rem;
+  padding: 0.3rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.nav a {
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.35rem 0.8rem;
+  border-radius: 7px;
+}
+
+.nav a:hover {
+  color: var(--text);
+  background: var(--background);
+}
+
+/* O NavLink põe a classe "active" no link da página atual */
+.nav a.active {
+  color: #ffffff;
+  font-weight: 600;
+  background: var(--accent);
 }

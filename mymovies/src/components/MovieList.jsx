@@ -1,16 +1,9 @@
 import MovieCard from "./MovieCard";
 
 // O MovieList não usa os favoritos: só os passa a cada MovieCard (prop drilling)
-export default function MovieList({ title, movies, favoriteIds, onToggleFavorite }) {
+export default function MovieList({ title, movies }) {
   function renderMovies(movies) {
-    return movies.map((m) => (
-      <MovieCard
-        key={m.id}
-        movie={m}
-        isFavorite={favoriteIds.includes(m.id)}
-        onToggleFavorite={() => onToggleFavorite(m.id)}
-      />
-    ));
+    return movies.map((m) => <MovieCard key={m.id} movie={m} />);
   }
 
   return (
