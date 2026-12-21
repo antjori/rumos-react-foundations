@@ -21,6 +21,7 @@ export default function Header() {
       </button>
       <nav className="nav">
         <NavLink to='/' > 🎬 Filmes</NavLink>
+        <NavLink to='/movies/new' > ➕ adicionar</NavLink>
         <NavLink to='/about' >About</NavLink>
       </nav>
     </header>

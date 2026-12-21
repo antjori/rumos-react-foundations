@@ -3,7 +3,7 @@ import { use, useState } from "react";
 import MovieList from "../components/MovieList";
 import SearchBar from "../components/SearchBar";
 import useMovies from "../hooks/useMovies";
-import useDocumentTitle from "../hooks/useDocumentTitle";
+/* import useDocumentTitle from "../hooks/useDocumentTitle"; */
 import { FavoritesContext } from "../contexts/favorites-context";
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
  
    const {favoriteIds} = use(FavoritesContext);
  
-   useDocumentTitle(`My Movies (${favoriteIds.length} 💚)`);
+   /* useDocumentTitle(`My Movies (${favoriteIds.length} 💚)`); */
  
    // derived state
    const text = query.trim().toLowerCase();
@@ -47,6 +47,7 @@ export default function HomePage() {
  
    return (
      <>
+         <title>{`My Movies (${favoriteIds.length} 💚)`}</title>
          <SearchBar query={query} onQueryChange={setQuery} />
          {renderContent()}
      </>

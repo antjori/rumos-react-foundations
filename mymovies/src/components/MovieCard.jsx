@@ -1,5 +1,6 @@
 import { use } from "react";
 import { FavoritesContext } from "../contexts/favorites-context";
+import { Link } from "react-router";
 
 export default function MovieCard({ movie}) {
   const {id, title, director, rating, year } = movie;
@@ -10,7 +11,9 @@ export default function MovieCard({ movie}) {
 
   return (
     <article className="card">
-      <h2>{title}</h2>
+      <h2>
+        <Link to={`/movies/${id}`}>{title}</Link>
+      </h2>
       <p className="subtitle">{director}</p>
       <p className="details">{year}</p>
       <span className={`badge ${rating >= 8 ? "high" : "normal"}`}>
