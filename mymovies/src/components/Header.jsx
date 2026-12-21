@@ -1,14 +1,13 @@
 import { use } from "react";
-import WindowSize from "./WindowSize";
-import { FavoritesContext } from '../contexts/favorites-context';
+import { NavLink } from "react-router";
+import { FavoritesContext } from "../contexts/favorites-context";
 import { ThemeContext } from "../contexts/theme-context";
-import { Link, NavLink } from "react-router";
+import WindowSize from "./WindowSize";
 
 export default function Header() {
+  const { favoriteIds } = use(FavoritesContext);
 
- const {favoriteIds} = use(FavoritesContext)
-
-  const {theme, toggleTheme} =  use(ThemeContext)
+  const { theme, toggleTheme } = use(ThemeContext);
 
   return (
     <header className="header">
@@ -16,12 +15,13 @@ export default function Header() {
       <WindowSize />
       <p>A minha Componente de React</p>
       <p> 💚 {favoriteIds.length} favoritos </p>
-      <button className="theme-toggle" onClick={toggleTheme}> 
+      <button className="theme-toggle" onClick={toggleTheme}>
         {theme === "light" ? "🌙 Escuro" : "☀️ Claro"}
       </button>
       <nav className="nav">
-        <NavLink to='/' > 🎬 Filmes</NavLink>
-        <NavLink to='/about' >About</NavLink>
+        <NavLink to="/"> 🎬 Filmes</NavLink>
+        <NavLink to="/movies/new">➕ Adicionar Filme</NavLink>
+        <NavLink to="/about">About</NavLink>
       </nav>
     </header>
   );
