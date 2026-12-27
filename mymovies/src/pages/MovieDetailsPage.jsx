@@ -2,7 +2,7 @@ import { use } from "react";
 import { useNavigate, useParams } from "react-router";
 import RatingForm from "../components/RatingForm";
 import { FavoritesContext } from "../contexts/favorites-context";
-import useMovies from "../hooks/useMovies";
+import useMovie from "../hooks/useMovie";
 
 export default function MovieDetailsPage() {
   async function deleteMovie() {
@@ -14,17 +14,18 @@ export default function MovieDetailsPage() {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { movies, isLoading } = useMovies();
+  /*const { movies, isLoading } = useMovies();*/
+  const { movie, isLoading, error } = useMovie(id);
   const { favoriteIds, toggleFavorite } = use(FavoritesContext);
 
   if (isLoading) {
     return <p className="status">A carregar o Filme ....</p>;
   }
 
-  const movie = movies.find((m) => m.id === id);
+  /*const movie = movies.find((m) => m.id === id);*/
 
-  if (!movie) {
-    return <p className="status error">Não Ha filme com o id : {id}</p>;
+  if (error || !movie) {
+    return <p className="status error">Não há nenhum filme com o id {id}</p>;
   }
 
   const isFavorite = favoriteIds.includes(movie.id);
