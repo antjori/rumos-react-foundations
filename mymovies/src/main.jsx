@@ -1,14 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "./index.css";
+import { BrowserRouter, Route, Routes } from "react-router";
 import App from "./App";
 import FavoritesProvider from "./contexts/FavoritesProvider.jsx";
 import ThemeProvider from "./contexts/ThemeProvider.jsx";
-import { BrowserRouter, Routes, Route } from "react-router";
-import HomePage from "./pages/HomePage.jsx";
-import NotFoundPage from "./pages/NotFoundPage.jsx";
+import "./index.css";
 import AboutPage from "./pages/AboutPage.jsx";
+import HomePage from "./pages/HomePage.jsx";
 import { AddMoviePage, MovieDetailsPage } from "./pages/lazy-pages.js";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -16,9 +16,9 @@ createRoot(document.getElementById("root")).render(
       <FavoritesProvider>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<App />} >
+            <Route path="/" element={<App />}>
               <Route index element={<HomePage />} />
-              <Route path="about" element={<AboutPage />} >
+              <Route path="about" element={<AboutPage />}>
                 <Route path="xpto" element={<p>XPTO</p>} />
               </Route>
               <Route path="movies/:id" element={<MovieDetailsPage />} />

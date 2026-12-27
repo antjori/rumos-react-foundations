@@ -1,28 +1,33 @@
-import { useNavigate, useParams } from "react-router"
-import useMovies from '../hooks/useMovies';
 import { use } from "react";
-import { FavoritesContext } from '../contexts/favorites-context';
-
+import { useNavigate, useParams } from "react-router";
+import RatingForm from "../components/RatingForm";
+import { FavoritesContext } from "../contexts/favorites-context";
+import useMovies from "../hooks/useMovies";
 
 export default function MovieDetailsPage() {
+  async function deleteMovie() {
+    await fetch(`http://localhost:3000/movies/${movie.id}`, {
+      method: "DELETE",
+    });
+    navigate("/"); // de volta à lista
+  }
 
-    const {id} = useParams();
-    const navigate = useNavigate();
-    const {movies, isLoading} = useMovies();
-    const {favoriteIds, toggleFavorite} = use(FavoritesContext);
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const { movies, isLoading } = useMovies();
+  const { favoriteIds, toggleFavorite } = use(FavoritesContext);
 
+  if (isLoading) {
+    return <p className="status">A carregar o Filme ....</p>;
+  }
 
-    if(isLoading){
-        return <p className="status">A carregar o Filme ....</p>
-    }
+  const movie = movies.find((m) => m.id === id);
 
-    const movie = movies.find( m => m.id === id);
+  if (!movie) {
+    return <p className="status error">Não Ha filme com o id : {id}</p>;
+  }
 
-    if(!movie){
-        return <p className="status error">Não Ha filme com o id : {id}</p>
-    }
-
-    const isFavorite = favoriteIds.includes(movie.id);
+  const isFavorite = favoriteIds.includes(movie.id);
 
   return (
     <article className="movie-details">
@@ -34,12 +39,13 @@ export default function MovieDetailsPage() {
       <p className="subtitle">
         {movie.director} · {movie.year}
       </p>
-      <span className={`badge ${movie.rating >= 8 ? "high" : "normal"}`}>
-        ⭐️ {movie.rating?.toFixed(1) ?? "Sem Rating"}
-      </span>
       <button className="favorite" onClick={() => toggleFavorite(movie.id)}>
         {isFavorite ? "💚" : "🤍"}
       </button>
+      <RatingForm movie={movie} />
+      <form action={deleteMovie}>
+        <button type="submit">🗑️ Apagar o filme</button>
+      </form>
     </article>
-  )
+  );
 }
