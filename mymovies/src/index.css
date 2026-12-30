@@ -397,3 +397,9 @@ body {
   opacity: 0.6;
   cursor: wait;
 }
+
+/* Exercício 9.1: o botão desativado */
+.theme-toggle:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
