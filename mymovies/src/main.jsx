@@ -14,6 +14,7 @@ import {
   MovieDetailsPage,
 } from "./pages/lazy-pages.js";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
+import SeriesPage from "./pages/SeriesPage.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -24,6 +25,7 @@ createRoot(document.getElementById("root")).render(
             <Routes>
               <Route path="/" element={<App />}>
                 <Route index element={<HomePage />} />
+                <Route path="series" element={<SeriesPage />} />
                 <Route path="about" element={<AboutPage />}>
                   <Route path="xpto" element={<p>XPTO</p>} />
                 </Route>

@@ -18,7 +18,7 @@ export default function EpisodesProvider({ children }) {
         : includesSeries(prev, id)
           ? [
               ...prev.map((ec) =>
-                ec.id === id ? { ...ec, counter: ec.counter + 1 } : el,
+                ec.id === id ? { ...ec, counter: ec.counter + 1 } : ec,
               ),
             ]
           : [{ id, counter: 1 }, ...prev],
