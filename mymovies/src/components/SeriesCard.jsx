@@ -1,13 +1,17 @@
-import { use } from "react";
-import { EpisodesContext } from "../contexts/episodes-context";
+// import { use } from "react";
+// import { EpisodesContext } from "../contexts/episodes-context";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 export default function SeriesCard({ series }) {
   const { id, title, year, episodes, rating } = series;
 
-  const { episodesCounter, incrementEpisode } = use(EpisodesContext);
+  /*const { episodesCounter, incrementEpisode } = use(EpisodesContext);
 
   const counter = episodesCounter.find((ec) => ec.id === id)?.counter;
-  const isFinished = counter === episodes;
+  const isFinished = counter === episodes;*/
+
+  const [episodeCounter, setEpisodeCounter] = useLocalStorage(`${id}-episode-counter`, 0);
+  const isFinished = episodeCounter === episodes;
 
   return (
     <article className="card">
@@ -19,11 +23,11 @@ export default function SeriesCard({ series }) {
       <p className="subtitle">
         {isFinished
           ? "Terminada 🎉"
-          : `${counter ?? 0} de ${episodes} episódios`}
+          : `${episodeCounter} de ${episodes} episódios`}
       </p>
       <button
         className="theme-toggle"
-        onClick={() => incrementEpisode(id)}
+        onClick={() => setEpisodeCounter(episodeCounter + 1)}
         disabled={isFinished}
       >
         + 1 episódio
